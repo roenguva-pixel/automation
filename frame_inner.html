@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Inner Iframe</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 10px; }
+    .box { border:1px dashed #aaa; padding: 10px; border-radius: 8px; }
+    button { padding: 8px 10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h4 id="inner_title">Iframe interno</h4>
+    <label>
+      <input id="inner_checkbox" type="checkbox" />
+      Activar opción interna
+    </label>
+    <button id="inner_btn" type="button">Cambiar texto</button>
+    <p id="inner_msg">Estado: OFF</p>
+  </div>
+
+  <script>
+    const cb = document.getElementById("inner_checkbox");
+    const msg = document.getElementById("inner_msg");
+    document.getElementById("inner_btn").addEventListener("click", () => {
+      msg.textContent = "Estado: " + (cb.checked ? "ON" : "OFF");
+    });
+  </script>
+</body>
+</html>

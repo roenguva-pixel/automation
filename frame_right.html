@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Right Frame</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 14px; }
+    .card { border:1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 12px;}
+    table { width:100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f5f5f5; text-align: left; }
+    .pill { display:inline-block; padding: 4px 8px; border-radius: 999px; background:#efefef; }
+    button { padding: 10px 12px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h2 id="right_title">Panel Derecho</h2>
+
+  <div class="card">
+    <h3>Datos recibidos</h3>
+    <table>
+      <tr><th>Nombre</th><td id="t_name">-</td></tr>
+      <tr><th>Rol</th><td id="t_role">-</td></tr>
+      <tr><th>Nivel</th><td id="t_level">-</td></tr>
+      <tr><th>Aceptó</th><td id="t_agree">-</td></tr>
+      <tr><th>Preferencia</th><td id="t_pref">-</td></tr>
+      <tr><th>Notas</th><td id="t_notes">-</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Acciones</h3>
+    <button id="btn_clear" type="button">Limpiar</button>
+    <button id="btn_alert" type="button">Alert</button>
+    <p>Estado: <span id="state" class="pill">idle</span></p>
+  </div>
+
+  <script>
+    function qs(id){ return document.getElementById(id); }
+
+    window.receiveFromLeft = function(payload) {
+      qs("t_name").textContent = payload.name || "-";
+      qs("t_role").textContent = payload.role || "-";
+      qs("t_level").textContent = payload.level || "-";
+      qs("t_agree").textContent = payload.agree ? "Sí" : "No";
+      qs("t_pref").textContent = payload.pref || "-";
+      qs("t_notes").textContent = payload.notes || "-";
+      qs("state").textContent = "received";
+    }
+
+    qs("btn_clear").addEventListener("click", () => {
+      ["t_name","t_role","t_level","t_agree","t_pref","t_notes"].forEach(id => qs(id).textContent = "-");
+      qs("state").textContent = "cleared";
+    });
+
+    qs("btn_alert").addEventListener("click", () => {
+      alert("Hola desde el frame derecho");
+      qs("state").textContent = "alert_shown";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Left Frame</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 14px; }
+    .card { border:1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 12px;}
+    label { display:block; margin: 8px 0 4px; }
+    input, select, textarea { width: 100%; padding: 8px; }
+    button { padding: 10px 12px; cursor: pointer; }
+    .row { display:flex; gap:10px; }
+    .row > div { flex: 1; }
+    .ok { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2 id="left_title">Panel Izquierdo</h2>
+
+  <div class="card">
+    <h3>Formulario</h3>
+
+    <label for="full_name">Nombre</label>
+    <input id="full_name" name="full_name" type="text" placeholder="Ej: Roberto" />
+
+    <div class="row">
+      <div>
+        <label for="role">Rol</label>
+        <select id="role" name="role">
+          <option value="">-- Selecciona --</option>
+          <option value="qa">QA</option>
+          <option value="dev">Dev</option>
+          <option value="po">PO</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Nivel</label>
+        <select id="level" name="level">
+          <option value="jr">Junior</option>
+          <option value="mid">Mid</option>
+          <option value="sr">Senior</option>
+        </select>
+      </div>
+    </div>
+
+    <label>
+      <input id="agree" type="checkbox" />
+      Acepto términos
+    </label>
+
+    <label>Preferencia</label>
+    <label><input type="radio" name="pref" value="ui" /> UI</label>
+    <label><input type="radio" name="pref" value="api" /> API</label>
+
+    <label for="notes">Notas</label>
+    <textarea id="notes" rows="3" placeholder="Escribe algo..."></textarea>
+
+    <button id="btn_send_to_right" type="button">Enviar a frame derecho</button>
+    <p id="status" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h3>Iframe anidado</h3>
+    <iframe id="inner_iframe" src="frame_inner.html" width="100%" height="220"></iframe>
+  </div>
+
+  <script>
+    function qs(id){ return document.getElementById(id); }
+
+    qs("btn_send_to_right").addEventListener("click", () => {
+      const payload = {
+        name: qs("full_name").value.trim(),
+        role: qs("role").value,
+        level: qs("level").value,
+        agree: qs("agree").checked,
+        notes: qs("notes").value.trim(),
+        pref: (document.querySelector('input[name="pref"]:checked') || {}).value || ""
+      };
+
+      if (!payload.name) {
+        qs("status").textContent = "Falta nombre.";
+        qs("status").className = "";
+        return;
+      }
+
+      // Enviar al frame derecho
+      const right = parent.frames["rightFrame"];
+      if (right && right.receiveFromLeft) {
+        right.receiveFromLeft(payload);
+        qs("status").textContent = "Enviado ✅";
+        qs("status").className = "ok";
+      } else {
+        qs("status").textContent = "No se encontró rightFrame o función.";
+        qs("status").className = "";
+      }
+    });
+  </script>
+</body>
+</html>
